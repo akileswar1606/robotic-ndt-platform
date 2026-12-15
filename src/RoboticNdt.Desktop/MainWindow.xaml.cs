@@ -46,9 +46,18 @@ public partial class MainWindow : Window
     {
         try
         {
+            // Read WPF controls on the UI thread before starting background work.
+            var sdkFolder = SdkFolderBox.Text.Trim();
+            var ipAddress = IpAddressBox.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(sdkFolder))
+                throw new InvalidOperationException("Enter the ABB PC SDK installation folder.");
+            if (string.IsNullOrWhiteSpace(ipAddress))
+                throw new InvalidOperationException("Enter the controller IP address.");
+
             SetBusy(true);
             AddLog("Connecting through ABB PC SDK...");
-            await Task.Run(() => _abb.Connect(SdkFolderBox.Text.Trim(), IpAddressBox.Text.Trim()));
+            await Task.Run(() => _abb.Connect(sdkFolder, ipAddress));
             var snapshot = await Task.Run(_abb.ReadSnapshot);
 
             ConnectionStateText.Text = "Connected";
