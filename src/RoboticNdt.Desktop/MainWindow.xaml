@@ -1,0 +1,105 @@
+<Window x:Class="RoboticNdt.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Robotic NDT Platform" Height="760" Width="1180"
+        MinHeight="650" MinWidth="980"
+        Background="{StaticResource WindowBrush}">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="ROBOTIC NDT PLATFORM" FontSize="25" FontWeight="Bold"/>
+                <TextBlock Text="ABB OmniCore connection console  |  RobotWare 8.x"
+                           Foreground="#94A3B8" Margin="0,5,0,0"/>
+            </StackPanel>
+            <Border DockPanel.Dock="Right" Background="#263445" CornerRadius="8"
+                    Padding="14,8" VerticalAlignment="Center">
+                <TextBlock Text="DEVELOPMENT BUILD" Foreground="#BAE6FD" FontWeight="SemiBold"/>
+            </Border>
+        </DockPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource PanelBrush}" CornerRadius="10"
+                Padding="18" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                    <TextBlock Text="ABB CONTROLLER IP" Foreground="#94A3B8" Margin="0,0,0,7"/>
+                    <TextBox x:Name="IpAddressBox" Text="127.0.0.1"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                    <TextBlock Text="PC SDK INSTALLATION FOLDER" Foreground="#94A3B8" Margin="0,0,0,7"/>
+                    <TextBox x:Name="SdkFolderBox"
+                             Text="C:\Program Files (x86)\ABB\SDK\PCSDK 2026.1"/>
+                </StackPanel>
+                <Button Grid.Column="2" Content="DISCOVER" VerticalAlignment="Bottom"
+                        Click="Discover_Click"/>
+                <Button Grid.Column="3" Content="CONNECT" VerticalAlignment="Bottom"
+                        Click="Connect_Click"/>
+                <Button Grid.Column="4" Content="DISCONNECT" VerticalAlignment="Bottom"
+                        Background="#CBD5E1" Click="Disconnect_Click"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="1.9*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                <Border Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="18" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="CONNECTION" FontSize="17" FontWeight="Bold" Margin="0,0,0,16"/>
+                        <TextBlock Text="Connection state" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="ConnectionStateText" Text="Disconnected"
+                                   FontSize="22" FontWeight="SemiBold" Margin="0,4,0,14"/>
+                        <TextBlock Text="Controller" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="ControllerNameText" Text="Not detected" Margin="0,4,0,14"/>
+                        <TextBlock Text="Controller IP" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="ControllerIpText" Text="—" Margin="0,4,0,14"/>
+                        <TextBlock Text="Connection type" Foreground="#94A3B8"/>
+                        <TextBlock Text="PC SDK · Standalone" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="CONTROLLER STATUS" FontSize="17" FontWeight="Bold" Margin="0,0,0,16"/>
+                        <TextBlock Text="Controller state" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="ControllerStateText" Text="—" FontSize="18" Margin="0,4,0,14"/>
+                        <TextBlock Text="Operating mode" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="OperatingModeText" Text="—" FontSize="18" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="10" Padding="18">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="EVENT LOG" FontSize="17" FontWeight="Bold"/>
+                        <TextBlock Text="Connection and diagnostic messages" Foreground="#94A3B8"
+                                   Margin="0,5,0,12"/>
+                    </StackPanel>
+                    <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             Background="#0B111B" FontFamily="Consolas" FontSize="12"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" Background="#202B3A" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+            <TextBlock Text="READ-ONLY CONNECTION TEST: Motion commands are intentionally not enabled in this build. Verify controller identity, access rights and safety configuration before any future motion feature."
+                       Foreground="#FDE68A" TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>
