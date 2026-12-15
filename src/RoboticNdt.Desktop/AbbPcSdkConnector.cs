@@ -61,14 +61,21 @@ public sealed class AbbPcSdkConnector : IDisposable
         var connectionType = FindType("ABB.Robotics.Controllers.ConnectionType");
         var standalone = Enum.Parse(connectionType, "Standalone");
 
+        // PC SDK 2026 documents Connect(ControllerInfo, ConnectionType, bool).
         var connectMethod = controllerType.GetMethods(BindingFlags.Public | BindingFlags.Static)
-            .FirstOrDefault(m => m.Name == "Connect" &&
-                                 m.GetParameters().Length == 2 &&
-                                 m.GetParameters()[0].ParameterType.IsInstanceOfType(selected.NativeInfo) &&
-                                 m.GetParameters()[1].ParameterType == connectionType)
-            ?? throw new MissingMethodException("Could not find Controller.Connect(ControllerInfo, ConnectionType).");
+            .FirstOrDefault(m =>
+            {
+                var parameters = m.GetParameters();
+                return m.Name == "Connect" &&
+                       parameters.Length == 3 &&
+                       parameters[0].ParameterType.IsInstanceOfType(selected.NativeInfo) &&
+                       parameters[1].ParameterType == connectionType &&
+                       parameters[2].ParameterType == typeof(bool);
+            })
+            ?? throw new MissingMethodException(
+                "Could not find Controller.Connect(ControllerInfo, ConnectionType, bool).");
 
-        _controller = connectMethod.Invoke(null, new[] { selected.NativeInfo, standalone })
+        _controller = connectMethod.Invoke(null, new object[] { selected.NativeInfo, standalone, false })
             ?? throw new InvalidOperationException("ABB PC SDK returned a null controller.");
 
         try
