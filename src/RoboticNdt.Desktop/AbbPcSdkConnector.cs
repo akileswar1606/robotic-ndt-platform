@@ -23,7 +23,7 @@ public sealed class AbbPcSdkConnector : IDisposable
     {
         LoadSdk(sdkFolder);
 
-        var scannerType = FindType("ABB.Robotics.Controllers.NetworkScanner");
+        var scannerType = FindType("ABB.Robotics.Controllers.Discovery.NetworkScanner");
         _scanner = Activator.CreateInstance(scannerType)
             ?? throw new InvalidOperationException("Could not create ABB NetworkScanner.");
 
@@ -36,7 +36,7 @@ public sealed class AbbPcSdkConnector : IDisposable
         {
             if (item is null) continue;
             var ip = GetProperty(item, "IPAddress")?.ToString() ?? "";
-            var name = GetProperty(item, "Name")?.ToString() ?? "ABB Controller";
+            var name = GetProperty(item, "ControllerName")?.ToString() ?? GetProperty(item, "Name")?.ToString() ?? "ABB Controller";
             var availability = GetProperty(item, "Availability")?.ToString() ?? "Unknown";
             found.Add(new DiscoveredController(name, ip, availability, item));
         }
@@ -109,14 +109,19 @@ public sealed class AbbPcSdkConnector : IDisposable
         if (!Directory.Exists(folder))
             throw new DirectoryNotFoundException($"PC SDK folder not found: {folder}");
 
-        var pcDll = Path.Combine(folder, "ABB.Robotics.Controllers.PC.dll");
+        // Use the target-framework-specific assemblies when available. The SDK root
+        // may contain a different build from the .NET 10 assemblies.
+        var net10Folder = Path.Combine(folder, "net10.0");
+        var assemblyFolder = Directory.Exists(net10Folder) ? net10Folder : folder;
+        var pcDll = Path.Combine(assemblyFolder, "ABB.Robotics.Controllers.PC.dll");
         if (!File.Exists(pcDll))
-            throw new FileNotFoundException("ABB.Robotics.Controllers.PC.dll was not found in the selected PC SDK folder.", pcDll);
+            throw new FileNotFoundException(
+                "ABB.Robotics.Controllers.PC.dll was not found in the SDK root or net10.0 folder.", pcDll);
 
         SafeDisconnect();
         _loadContext = new AssemblyLoadContext("ABB.PC.SDK." + Guid.NewGuid(), isCollectible: true);
         _loadContext.Resolving += ResolveSdkDependency;
-        _sdkFolder = folder;
+        _sdkFolder = assemblyFolder;
         _pcAssembly = _loadContext.LoadFromAssemblyPath(pcDll);
     }
 
