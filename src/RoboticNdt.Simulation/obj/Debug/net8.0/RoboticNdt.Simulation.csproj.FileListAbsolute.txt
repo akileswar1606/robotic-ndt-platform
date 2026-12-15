@@ -1,0 +1,16 @@
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\bin\Debug\net8.0\RoboticNdt.Simulation.deps.json
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\bin\Debug\net8.0\RoboticNdt.Simulation.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\bin\Debug\net8.0\RoboticNdt.Simulation.pdb
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\bin\Debug\net8.0\RoboticNdt.Core.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\bin\Debug\net8.0\RoboticNdt.Core.pdb
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.csproj.AssemblyReference.cache
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.AssemblyInfoInputs.cache
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.AssemblyInfo.cs
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.csproj.CoreCompileInputs.cache
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.sourcelink.json
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticN.6A3EAB55.Up2Date
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\refint\RoboticNdt.Simulation.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\RoboticNdt.Simulation.pdb
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Simulation\obj\Debug\net8.0\ref\RoboticNdt.Simulation.dll

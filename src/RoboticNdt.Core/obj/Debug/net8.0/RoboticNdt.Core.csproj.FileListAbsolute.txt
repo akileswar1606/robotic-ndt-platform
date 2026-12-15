@@ -1,0 +1,12 @@
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\bin\Debug\net8.0\RoboticNdt.Core.deps.json
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\bin\Debug\net8.0\RoboticNdt.Core.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\bin\Debug\net8.0\RoboticNdt.Core.pdb
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.AssemblyInfoInputs.cache
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.AssemblyInfo.cs
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.csproj.CoreCompileInputs.cache
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.sourcelink.json
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\refint\RoboticNdt.Core.dll
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\RoboticNdt.Core.pdb
+C:\Users\USER\Documents\GitHub\robotic-ndt-platform\src\RoboticNdt.Core\obj\Debug\net8.0\ref\RoboticNdt.Core.dll
